@@ -379,7 +379,7 @@ function HTTPclient(_data, _logger, _events, _runtime) {
                     if (!utils.isNullOrUndefined(reqdata[i].value)) {
                         reqdata[i].value = await deviceUtils.tagValueCompose(reqdata[i].value, varsValue[id] ? varsValue[id].value : null, data.tags[id], runtime);
                         reqdata[i].timestamp = timestamp;
-                        if (this.addDaq && deviceUtils.tagDaqToSave(reqdata[i], timestamp)) {
+                        if (this.addDaq && deviceUtils.tagDaqToSave(reqdata[i], timestamp, data.tags[id])) {
                             changed[id] = reqdata[i];
                         }
                     }

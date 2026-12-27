@@ -650,7 +650,7 @@ function GenericEthernetIPclient(_data, _logger, _events, _runtime) {
                 itemsMap[id].rawValue = vars[id];
                 itemsMap[id].value = await deviceUtils.tagValueCompose(vars[id], varsValue[id] ? varsValue[id].value : null, itemsMap[id], runtime);
                 varsValue[id] = { id: id, value: itemsMap[id].value, type: itemsMap[id].type, daq: itemsMap[id].daq, changed: valueChanged, timestamp: timestamp };
-                if (this.addDaq && deviceUtils.tagDaqToSave(varsValue[id], timestamp)) {
+                if (this.addDaq && deviceUtils.tagDaqToSave(varsValue[id], timestamp, itemsMap[id])) {
                     changed[id] = varsValue[id];
                 }
                 varsValue[id].changed = false;

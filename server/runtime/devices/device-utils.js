@@ -4,12 +4,21 @@ const dayjs = require('dayjs');
 const duration = require('dayjs/plugin/duration');
 dayjs.extend(duration);
 
+const lastDaqValues = new WeakMap();
+
 module.exports = {
 
-    tagDaqToSave: function (tag, timestamp) {
+    tagDaqToSave: function (tag, timestamp, config = tag.tagref || tag) {
         if (tag.daq && (tag.daq.enabled || tag.daq.restored)) {
             tag.timestamp = timestamp;
-            if (tag.changed && (tag.daq.changed || tag.daq.restored)) {
+            let changed = tag.changed;
+            if (tag.daq.changed && config.deadband?.value) {
+                if (lastDaqValues.has(config)) {
+                    changed = lastDaqValues.get(config) !== tag.value;
+                }
+                lastDaqValues.set(config, tag.value);
+            }
+            if (changed && (tag.daq.changed || tag.daq.restored)) {
                 return true;
             } else if (!tag.daq.lastDaqSaved || (tag.daq.interval && timestamp - parseInt(tag.daq.interval) * 1000 > tag.daq.lastDaqSaved)) {
                 tag.daq.lastDaqSaved = timestamp;

@@ -304,7 +304,7 @@ function EthernetIPclient(_data, _logger, _events, _runtime) {
                 itemsMap[key].rawValue = vars[key];
                 itemsMap[key].value = await deviceUtils.tagValueCompose(vars[key], varsValue[id] ? varsValue[id].value : null, itemsMap[key], runtime);
                 varsValue[id] = { id: id, value: itemsMap[key].value, type: itemsMap[key].type, daq: itemsMap[key].daq, changed: valueChanged, timestamp: timestamp };
-                if (this.addDaq && deviceUtils.tagDaqToSave(varsValue[id], timestamp)) {
+                if (this.addDaq && deviceUtils.tagDaqToSave(varsValue[id], timestamp, itemsMap[key])) {
                     changed[id] = varsValue[id];
                 }
                 varsValue[id].changed = false;
